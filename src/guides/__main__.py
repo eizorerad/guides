@@ -5,8 +5,10 @@ import json
 import os
 import subprocess
 import sys
-from contextlib import redirect_stdout
+from contextlib import contextmanager, redirect_stdout
+from itertools import cycle
 from pathlib import Path
+from threading import Event, Thread
 
 import requests
 
@@ -16,11 +18,38 @@ from .data import ROOT, SETTINGS, validate_guides
 from .locus import find_gene
 
 
+@contextmanager
+def progress(message):
+    stream = sys.stderr
+    if not stream.isatty():
+        print(f"{message} …", file=stream, flush=True)
+        yield
+        return
+
+    finished = Event()
+
+    def spin():
+        for frame in cycle("|/-\\"):
+            print(f"\r{message} … {frame}", end="", file=stream, flush=True)
+            if finished.wait(0.15):
+                break
+
+    spinner = Thread(target=spin, daemon=True)
+    spinner.start()
+    try:
+        yield
+    finally:
+        finished.set()
+        spinner.join()
+        print(f"\r{message} …  ", file=stream, flush=True)
+
+
 def render(gene_name, sequences=None):
     if sequences is not None:
         sequences = validate_guides(sequences)
     inputs = Inputs(SETTINGS["demo_max_bytes"])
-    gene, _ = find_gene(gene_name, inputs)
+    with progress(f"Looking up {gene_name}"):
+        gene, _ = find_gene(gene_name, inputs)
     mode = "dolcetto" if sequences is None else "custom"
     name = f"{gene['gene']}-{mode}"
     output = ROOT / "results" / name
@@ -30,10 +59,10 @@ def render(gene_name, sequences=None):
         request["lookup"] = gene_name
     request_path = output / "request.json"
     request_path.write_text(json.dumps(request, indent=2) + "\n")
-    print(f"Building report for {gene['gene']} …", flush=True)
     env = dict(os.environ, GUIDES_REQUEST=str(request_path), GUIDES_BYTES_READ=str(inputs.used), QUARTO_PYTHON=sys.executable)
-    run = subprocess.run(["quarto", "render", "report.qmd", "--output", f"{name}.html"],
-                         cwd=ROOT / "reports", env=env, capture_output=True, text=True)
+    with progress(f"Building report for {gene['gene']}"):
+        run = subprocess.run(["quarto", "render", "report.qmd", "--output", f"{name}.html"],
+                             cwd=ROOT / "reports", env=env, capture_output=True, text=True)
     (output / "render.log").write_text(run.stdout + run.stderr)
     if run.returncode:
         print(run.stderr, file=sys.stderr)
