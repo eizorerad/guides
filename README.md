@@ -122,7 +122,7 @@ remaining independent partner reproduction. See
 
 ## Citation and contact
 
-Klarov, Leonid (2026). *guides: reproducible CRISPRi guide context in K562*,
+Klarov Leonid, A. Niranjani (2026). *guides: reproducible CRISPRi guide context in K562*,
 version 0.2.1. [CITATION.cff](CITATION.cff).
 No associated paper; dataset citations are included in each report.
 
