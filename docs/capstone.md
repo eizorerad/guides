@@ -38,7 +38,8 @@ check that the successful Action matches the submitted release tag or commit.
 
 The earlier `v0.2.0` tag records the cCRE implementation before the lesson 11
 documentation audit. Version `v0.2.1` includes that documentation and the public
-repository metadata; earlier tags are preserved.
+repository metadata. Version `v0.2.2` adds regional downloads and caching for
+the GENCODE annotation, GRCh38 sequence and K562 cCREs.
 
 Before submission, give the instructor and partner the repository and release
 links. The partner must independently reproduce that release from the README

@@ -2,13 +2,15 @@ cff-version: 1.2.0
 message: "Please cite this software and the source datasets listed in metadata/sources.json."
 type: software
 title: "guides: reproducible CRISPRi guide context in K562"
-version: 0.2.1
+version: 0.2.2
 repository-code: "https://github.com/eizorerad/guides"
-date-released: 2026-11-11
+date-released: 2026-12-07
 authors:
   - family-names: Klarov
     given-names: Leonid
     email: leonid.klarov@gmail.com
+  - family-names: Niranjani
+    given-names: A.
 license: MIT
 abstract: >-
   A small terminal program that places Dolcetto or user-supplied CRISPRi
