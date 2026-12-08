@@ -14,7 +14,7 @@ also required. Full credit includes being able to explain each choice.
 | --- | --- |
 | Clean-clone reproduction | `pixi install --locked`, then `pixi run reproduce`; the course Reproduce workflow is included. |
 | Organization and data | Read-only inputs in `data/raw/`. File MD5s and regional SHA-256s are checked on reuse. Source versions are in `metadata/`. |
-| Environment | `pixi.toml` and `pixi.lock`; Linux x86-64 is the declared platform. |
+| Environment | `pixi.toml` and `pixi.lock` declare Linux x86-64 and macOS on Apple Silicon. |
 | Automation | Pixi tasks for the menu, download, reproduction and coordinate tests. Scientific settings are in `config/settings.toml`. |
 | Literate report | `reports/report.qmd` recomputes placements, measurements, tables, figure and prose counts on every render; caption, alt text and software versions included. |
 | Version control | Small described commits, topic branches and annotated release tags; author and committer Leonid Klarov. GitHub pull requests record integration into `main`. |

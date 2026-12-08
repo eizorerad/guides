@@ -9,7 +9,7 @@
     <img src="https://img.shields.io/badge/code-MIT-c2783e?style=for-the-badge&amp;labelColor=303533" alt="Code license: MIT">
   </a>
   <a href="pixi.toml">
-    <img src="https://img.shields.io/badge/platform-Linux%20x86--64-626c68?style=for-the-badge&amp;labelColor=303533" alt="Supported platform: Linux x86-64">
+    <img src="https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Apple%20Silicon-626c68?style=for-the-badge&amp;labelColor=303533" alt="Supported platforms: Linux x86-64 and Apple Silicon">
   </a>
 </p>
 
@@ -31,8 +31,8 @@ genome-wide specificity or enhancer-to-gene links. See [methods](docs/methods.md
 
 ## Install and reproduce
 
-Requires **Linux x86-64**, a CPU, **4 GB RAM**, **4 GB free disk** and
-[Pixi](https://pixi.sh/latest/installation/). With the environment installed,
+Requires **Linux x86-64** or **macOS 26+ on Apple Silicon**, **4 GB RAM**,
+**4 GB free disk** and [Pixi](https://pixi.sh/latest/installation/). With the environment installed,
 `pixi run reproduce` downloads **6.73 MB** for COTL1 on its first run (8 MB limit).
 The same command then works offline from `data/raw/`.
 

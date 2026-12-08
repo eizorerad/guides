@@ -59,7 +59,13 @@ def render(gene_name, sequences=None):
         request["lookup"] = gene_name
     request_path = output / "request.json"
     request_path.write_text(json.dumps(request, indent=2) + "\n")
-    env = dict(os.environ, GUIDES_REQUEST=str(request_path), GUIDES_BYTES_READ=str(inputs.used), QUARTO_PYTHON=sys.executable)
+    env = dict(
+        os.environ,
+        GUIDES_REQUEST=str(request_path),
+        GUIDES_BYTES_READ=str(inputs.used),
+        QUARTO_PYTHON=sys.executable,
+        JUPYTER_PREFER_ENV_PATH="1",
+    )
     with progress(f"Building report for {gene['gene']}"):
         run = subprocess.run(["quarto", "render", "report.qmd", "--output", f"{name}.html"],
                              cwd=ROOT / "reports", env=env, capture_output=True, text=True)

@@ -3,8 +3,12 @@ name = "guides"
 version = "0.2.2"
 description = "A small terminal tool for CRISPRi guide context in K562"
 authors = ["Leonid Klarov <leonid.klarov@gmail.com>", "A. Niranjani"]
-channels = ["conda-forge"]
-platforms = ["linux-64"]
+channels = ["conda-forge", "bioconda"]
+platforms = [
+    "linux-64",
+    # Quarto's locked Pandoc binary requires macOS 26.
+    { platform = "osx-arm64", macos = "26.0" },
+]
 
 [dependencies]
 python = "3.12.*"
@@ -17,7 +21,13 @@ requests = ">=2.32,<3"
 
 [pypi-dependencies]
 guides = { path = ".", editable = true }
+
+[target.linux-64.pypi-dependencies]
 pybigwig = ">=0.3.29, <0.4"
+
+[target.osx-arm64.dependencies]
+# Bioconda provides a prebuilt arm64 package for macOS.
+pybigwig = { version = ">=0.3.29, <0.4", channel = "bioconda" }
 
 [tasks]
 guides = "python -m guides"
